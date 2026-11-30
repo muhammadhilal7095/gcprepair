@@ -98,6 +98,25 @@ if (search && window.GCP_DEVICES) {
   });
 }
 
+// Offer pop-up: shown once per visitor, a moment after the page opens
+const promo = document.querySelector('dialog[data-promo]');
+if (promo && typeof promo.showModal === 'function') {
+  const KEY = `gcp-promo-${promo.dataset.promo}`;
+  let seen = false;
+  try { seen = localStorage.getItem(KEY) === 'seen'; } catch { /* private mode: show anyway */ }
+  const remember = () => { try { localStorage.setItem(KEY, 'seen'); } catch { /* ignore */ } };
+  promo.addEventListener('close', remember);
+  promo.addEventListener('click', (e) => {
+    if (e.target.closest('a[data-promo-close]')) { remember(); return; }
+    if (e.target.closest('button[data-promo-close]')) { promo.close(); return; }
+    // A click on the dark backdrop lands on the dialog itself, outside its box
+    const r = promo.getBoundingClientRect();
+    const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    if (e.target === promo && outside) promo.close();
+  });
+  if (!seen) setTimeout(() => { if (!document.querySelector('dialog[open]')) promo.showModal(); }, 1500);
+}
+
 // Mark today's opening hours (Danish time)
 const today = new Intl.DateTimeFormat('da-DK', { weekday: 'long', timeZone: 'Europe/Copenhagen' }).format(new Date());
 document.querySelectorAll('[data-days]').forEach((row) => {

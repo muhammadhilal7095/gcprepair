@@ -19,6 +19,15 @@
     "text": "Knust skærm eller et træt batteri? Vi reparerer mobil, tablet, computer og Apple Watch i Greve og på Amagerbro, så alt virker, når det bliver jul. Book en tid, eller kom bare forbi.",
     "strip": "Glædelig jul og godt nytår"
   },
+  "popup": {
+    "enabled": true,
+    "percent": 20,
+    "title": "Spar 20% på skærmskift",
+    "text": "Lige nu får du 20% rabat på skærmreparation til alle mobiltelefoner. Kom forbi, eller ring til en af vores butikker.",
+    "button": "Find din telefon",
+    "link": "mobile",
+    "terms": ""
+  },
   "emails": [
     "info@gcprepair.dk",
     "gmc.repaircenter@gmail.com"
