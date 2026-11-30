@@ -208,12 +208,28 @@ ${body(root)}
 </main>
 ${footer(root)}
 ${extraScripts.replaceAll('{root}', root)}
+${promoDialog(root)}
 <script src="${root}js/main.js${assetQuery}"></script>
 </body>
 </html>
 `;
   files.set(`${path ? `${path}/` : ''}index.html`, html);
 }
+
+// Offer pop-up shown once per visitor. The key changes with the offer, so a new offer shows again.
+const popup = biz.popup?.enabled ? biz.popup : null;
+const popupKey = popup ? [...`${popup.percent}|${popup.title}|${popup.text}`].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36) : '';
+const promoDialog = (root) => (popup ? `<dialog class="promo" data-promo="${popupKey}" aria-labelledby="promo-title">
+  <button class="promo-close" type="button" data-promo-close aria-label="Luk">×</button>
+  <div class="promo-badge"><strong>&minus;${esc(String(popup.percent))}%</strong><span>Skærmskift</span></div>
+  <h2 id="promo-title">${esc(popup.title)}</h2>
+  <p>${esc(popup.text)}</p>
+  ${popup.terms ? `<p class="promo-terms">${esc(popup.terms)}</p>` : ''}
+  <div class="promo-actions">
+    <a class="btn primary" href="${root}${esc(popup.link || 'mobile')}/" data-promo-close>${esc(popup.button || 'Se mere')}</a>
+    ${callButtons(root)}
+  </div>
+</dialog>` : '');
 
 // Falling snow for dark sections while the Christmas theme is on
 const snowLayer = biz.christmas?.enabled ? '<div class="snow" aria-hidden="true"></div>' : '';

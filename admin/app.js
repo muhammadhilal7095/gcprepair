@@ -1,6 +1,6 @@
 // Admin panel. Edits the site data, renders every page in the browser with the same
 // code as the local build (src/render.mjs), and sends the result to api.php to publish.
-import { renderSite } from './render.js?v=0fe52d626d';
+import { renderSite } from './render.js?v=ead9daf29a';
 
 const BRANDS = {
   'iphone-reparation': 'iPhone', 'samsung-reparation': 'Samsung', 'huawei-reparation': 'Huawei', 'oneplus-reparation': 'OnePlus',
@@ -105,7 +105,7 @@ function toggle(label, obj, key, onchange) {
 
 // Card icons by title; a leading description paragraph moves into the header
 const CARD_ICONS = {
-  'Announcement bar': 'megaphone', 'Christmas theme': 'snowflake', 'Special offer on the home page': 'tag', Site: 'globe', 'Repairs and prices': 'tool',
+  'Announcement bar': 'megaphone', 'Christmas theme': 'snowflake', 'Pop-up offer': 'tag', 'Special offer on the home page': 'tag', Site: 'globe', 'Repairs and prices': 'tool',
   Products: 'bag', Categories: 'tag', 'Customer reviews': 'star', 'Email sending (SMTP)': 'mail', 'Google Search Console': 'globe',
   'Google Analytics and Facebook Pixel': 'plug', 'Google Business Profile': 'store', 'Bing Webmaster Tools': 'globe',
   Backups: 'clock', 'Change login': 'shield', 'Email, WhatsApp and video': 'phone',
@@ -222,6 +222,19 @@ function tabNotices() {
         field('Heading, gold part', business.christmas, 'highlight', { help: 'Shown after the white part.' }),
       ),
       field('Text under the heading', business.christmas, 'text'),
+    )),
+    (business.popup ??= { enabled: false, percent: 20, title: '', text: '', button: 'Find din telefon', link: 'mobile', terms: '' },
+    card('Pop-up offer', h('p', { class: 'muted' }, 'A pop-up shown once to each visitor, shortly after they open the website. Changing the offer shows it again to everyone.'),
+      toggle('Show the pop-up', business.popup, 'enabled'),
+      h('div', { class: 'grid2' },
+        field('Heading', business.popup, 'title'),
+        field('Discount (%)', business.popup, 'percent', { type: 'number' }),
+        field('Button text', business.popup, 'button'),
+        h('label', {}, 'Button opens', h('select', { onchange: (e) => { business.popup.link = e.target.value; touch(); } },
+          [['mobile', 'Mobile repairs'], ['iphone-reparation', 'iPhone repairs'], ['samsung-reparation', 'Samsung repairs'], ['shop', 'Shop'], ['our-contacts', 'Contact']].map(([v, t]) => h('option', { value: v, selected: business.popup.link === v ? 'selected' : null }, t)))),
+      ),
+      field('Text', business.popup, 'text'),
+      field('Small print (optional)', business.popup, 'terms', { help: 'For example the end date: "Gælder til og med 31. december".' }),
     )),
     card('Special offer on the home page', h('p', { class: 'muted' }, 'When on, the home page shows the offer heading, sticker and scrolling strip. Turn it off when the sale ends.'),
       h('div', { class: 'offer-row' }, offerPreview, h('div', {},
