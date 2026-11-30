@@ -42,6 +42,7 @@ const ICONS = {
   mail: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
   monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
   zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+  snowflake: '<line x1="12" y1="2" x2="12" y2="22"/><line x1="3.3" y1="7" x2="20.7" y2="17"/><line x1="3.3" y1="17" x2="20.7" y2="7"/><polyline points="9.5 3.5 12 6 14.5 3.5"/><polyline points="9.5 20.5 12 18 14.5 20.5"/><polyline points="3.6 10.3 6.8 9.4 5.9 6.2"/><polyline points="18.1 17.8 17.2 14.6 20.4 13.7"/><polyline points="3.6 13.7 6.8 14.6 5.9 17.8"/><polyline points="18.1 6.2 17.2 9.4 20.4 10.3"/>',
   search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
 };
 const icon = (n) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
@@ -199,7 +200,7 @@ function page({ path, title, description, current, body, extraHead = '', extraSc
 <link rel="stylesheet" href="${root}css/styles.css${assetQuery}">
 ${extraHead}${integrationTags}
 </head>
-<body>
+<body${biz.christmas?.enabled ? ' class="season-christmas"' : ''}>
 <a class="skip" href="#main">Gå til indhold</a>
 ${header(root, current)}
 <main id="main">
@@ -405,6 +406,12 @@ const EXPERT = [
 ];
 const featured = biz.reviews.find(([n]) => n === 'Rasmus Thomsen');
 const sale = biz.campaign.enabled ? biz.campaign : null;
+// Christmas theme: festive hero, snow and a red strip. Takes over the hero heading when on.
+const xmas = biz.christmas?.enabled ? biz.christmas : null;
+const xmasStrip = () => {
+  const items = Array(8).fill(`<span>${esc(xmas.strip || xmas.tag)}</span>${icon('snowflake')}<span>Reparation i Greve og på Amagerbro</span>${icon('snowflake')}`).join('');
+  return `<div class="sale-strip xmas-strip" aria-hidden="true"><div class="sale-track"><div>${items}</div><div>${items}</div></div></div>`;
+};
 const saleStrip = () => {
   const items = Array(8).fill(`<span>${esc(sale.name)}</span><span class="dot"></span><span>${sale.percent}% rabat på reparationer</span><span class="dot"></span>`).join('');
   return `<div class="sale-strip" aria-hidden="true"><div class="sale-track"><div>${items}</div><div>${items}</div></div></div>`;
@@ -417,9 +424,11 @@ page({
   extraHead: schema,
   extraScripts: `<script src="{root}js/devices.js${assetQuery}"></script>`,
   body: (root) => `
-<section class="hero${sale ? ' sale' : ''}"><div class="wrap">
+<section class="hero${xmas ? ' christmas' : sale ? ' sale' : ''}">${xmas ? '<div class="snow" aria-hidden="true"></div>' : ''}<div class="wrap">
   <div>
-    ${sale ? `<span class="sale-tag">${esc(sale.name)}</span>
+    ${xmas ? `<span class="sale-tag xmas-tag">${icon('snowflake')}${esc(xmas.tag)}</span>
+    <h1>${esc(xmas.title)} <em>${esc(xmas.highlight)}</em></h1>
+    <p class="lead">${esc(xmas.text)}</p>` : sale ? `<span class="sale-tag">${esc(sale.name)}</span>
     <h1><em>${sale.percent}% rabat</em> på din reparation</h1>
     <p class="lead">Hurtig og pålidelig reparation af mobil, tablet, computer og Apple Watch i Greve og på Amagerbro. Book en tid, eller kom bare forbi.</p>` : `<span class="eyebrow">Greve og Amagerbro</span>
     <h1>Din enhed er i <em>gode hænder</em></h1>
@@ -437,12 +446,12 @@ page({
     </ul>
   </div>
   <div class="hero-photo">
-    ${sale ? `<div class="sale-sticker"><strong>&minus;${sale.percent}%</strong><span>${esc(sale.name)}</span></div>` : ''}
+    ${sale ? `<div class="sale-sticker"><strong>&minus;${sale.percent}%</strong><span>${esc(sale.name)}</span></div>` : xmas ? `<div class="sale-sticker xmas-sticker">${icon('snowflake')}<span>${esc(xmas.tag)}</span></div>` : ''}
     <img src="${root}images/site/technician.jpg" width="1000" height="1000" alt="Tekniker reparerer en telefon under mikroskop">
     <figure class="hero-quote">${STARS}<blockquote>${esc(featured[1])}</blockquote><figcaption>${esc(featured[0])}, Google</figcaption></figure>
   </div>
 </div></section>
-${sale ? saleStrip() : ''}
+${xmas ? xmasStrip() : sale ? saleStrip() : ''}
 
 <section class="logos" aria-label="Mærker vi reparerer"><div class="wrap"><div class="logos-row">
   ${BRANDS.filter((b) => b.parent?.[0] === 'mobile').map((b) => `<a href="${root}${b.slug}/" aria-label="${esc(b.name)}"><img src="${root}images/site/${b.mark}" alt="" loading="lazy"></a>`).join('')}

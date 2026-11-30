@@ -96,6 +96,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--b
 /* Previews */
 .bar-preview { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; padding: 11px 14px; overflow: hidden; border-radius: 10px; background: var(--blue); color: #fff; font-size: .88rem; font-weight: 700; white-space: nowrap; transition: opacity .2s, filter .2s; }
 .bar-preview.off { opacity: .45; filter: grayscale(1); }
+.bar-preview.xmas { background: #c8102e; }
 .bar-text { overflow: hidden; text-overflow: ellipsis; }
 .preview-label { flex: none; padding: 2px 8px; border-radius: 6px; background: rgba(255, 255, 255, .2); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; }
 .offer-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 22px; align-items: center; }
