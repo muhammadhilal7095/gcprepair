@@ -117,7 +117,7 @@ function footer(root) {
     </tbody></table>
     <a class="footer-map" href="${mapsUrl(s)}" rel="noopener">${icon('pin')}<span>${esc(address(s))}, Danmark</span></a>
   </section>`;
-  return `<footer class="footer"><div class="wrap">
+  return `<footer class="footer">${snowLayer}<div class="wrap">
   <div class="footer-cta">
     <div>
       <h2>Skal din enhed repareres?</h2>
@@ -215,9 +215,12 @@ ${extraScripts.replaceAll('{root}', root)}
   files.set(`${path ? `${path}/` : ''}index.html`, html);
 }
 
+// Falling snow for dark sections while the Christmas theme is on
+const snowLayer = biz.christmas?.enabled ? '<div class="snow" aria-hidden="true"></div>' : '';
+
 function pageHead(root, title, lead, { crumbs = [], mark = null, stat = null, statIcon = 'tool' } = {}) {
   const trail = [`<a href="${root}">Forside</a>`, ...crumbs.map(([href, t]) => `<a href="${root}${href}/">${esc(t)}</a>`)];
-  return `<section class="page-head"><div class="wrap">
+  return `<section class="page-head">${snowLayer}<div class="wrap">
   <div>
     <p class="crumbs">${trail.join(' / ')}</p>
     <h1>${esc(title)}</h1>
