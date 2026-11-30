@@ -142,6 +142,28 @@ a:hover > .more .icon, .more:hover .icon { transform: translateX(3px); }
 @keyframes sale-scroll { to { transform: translateX(-50%); } }
 @media (max-width: 1290px) { .sale-sticker { right: -6px; } }
 
+/* Christmas theme */
+.season-christmas { --xmas-red: #c8102e; --xmas-gold: #f4c95d; }
+.season-christmas .announcement { background: var(--xmas-red); }
+.hero.christmas { background: radial-gradient(760px 520px at 86% 26%, rgba(200, 16, 46, .38), transparent 70%), radial-gradient(620px 420px at 0 100%, rgba(18, 87, 230, .3), transparent 70%), #07080c; }
+.hero.christmas h1 { font-size: clamp(2.6rem, 1.5rem + 4.4vw, 4.75rem); line-height: 1.04; }
+.hero.christmas h1 em { color: var(--xmas-gold); }
+.hero.christmas .lead, .hero.christmas .checks { color: var(--on-dark); }
+.hero.christmas .checks .icon { color: var(--xmas-gold); }
+.hero.christmas .hero-photo > img { box-shadow: 0 30px 80px rgba(0, 0, 0, .7); }
+.xmas-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--xmas-red); }
+.xmas-tag .icon { width: 16px; height: 16px; }
+.xmas-sticker { background: var(--xmas-red); gap: 6px; padding: 14px; text-align: center; }
+.xmas-sticker .icon { width: 40px; height: 40px; color: var(--xmas-gold); stroke-width: 1.8; }
+.xmas-sticker span { margin-top: 0; font-size: .74rem; }
+.xmas-strip { background: var(--xmas-red); }
+.xmas-strip .icon { width: 16px; height: 16px; color: var(--xmas-gold); }
+/* Falling snow: two layers of soft dots, behind the hero content */
+.snow { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.snow::before, .snow::after { content: ""; position: absolute; inset: -100% 0 0; background-image: radial-gradient(circle, rgba(255, 255, 255, .85) 0 1.6px, transparent 2.4px), radial-gradient(circle, rgba(255, 255, 255, .55) 0 1.2px, transparent 2px), radial-gradient(circle, rgba(255, 255, 255, .7) 0 2px, transparent 3px); background-size: 140px 140px, 90px 90px, 230px 230px; background-position: 0 0, 40px 60px, 120px 30px; animation: snow-fall 22s linear infinite; }
+.snow::after { opacity: .6; background-size: 190px 190px, 120px 120px, 300px 300px; background-position: 70px 20px, 10px 90px, 160px 140px; animation-duration: 34s; }
+@keyframes snow-fall { to { transform: translateY(50%); } }
+
 /* Brand strip */
 .logos { border-bottom: 1px solid var(--line); background: #fff; }
 .logos .wrap { padding-top: 30px; padding-bottom: 30px; }
@@ -652,5 +674,6 @@ main:has(> .page-head:last-child) { background: var(--black); }
   .announcement-set { flex: 0 1 auto; flex-wrap: wrap; justify-content: center; }
   .announcement-set[aria-hidden], .announcement-set .announcement-dot:last-child { display: none; }
   .sale-track { animation: none; }
+  .snow::before, .snow::after { animation: none; }
   .js [data-reveal] { opacity: 1; transform: none; }
 }

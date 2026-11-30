@@ -1,6 +1,6 @@
 // Admin panel. Edits the site data, renders every page in the browser with the same
 // code as the local build (src/render.mjs), and sends the result to api.php to publish.
-import { renderSite } from './render.js?v=dbda2e9d93';
+import { renderSite } from './render.js?v=9dc533b085';
 
 const BRANDS = {
   'iphone-reparation': 'iPhone', 'samsung-reparation': 'Samsung', 'huawei-reparation': 'Huawei', 'oneplus-reparation': 'OnePlus',
@@ -24,6 +24,7 @@ const ICONS = {
   external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
   logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
   upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+  snowflake: '<line x1="12" y1="2" x2="12" y2="22"/><line x1="3.3" y1="7" x2="20.7" y2="17"/><line x1="3.3" y1="17" x2="20.7" y2="7"/>',
   user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
   photo: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',
 };
@@ -104,7 +105,7 @@ function toggle(label, obj, key, onchange) {
 
 // Card icons by title; a leading description paragraph moves into the header
 const CARD_ICONS = {
-  'Announcement bar': 'megaphone', 'Special offer on the home page': 'tag', Site: 'globe', 'Repairs and prices': 'tool',
+  'Announcement bar': 'megaphone', 'Christmas theme': 'snowflake', 'Special offer on the home page': 'tag', Site: 'globe', 'Repairs and prices': 'tool',
   Products: 'bag', Categories: 'tag', 'Customer reviews': 'star', 'Email sending (SMTP)': 'mail', 'Google Search Console': 'globe',
   'Google Analytics and Facebook Pixel': 'plug', 'Google Business Profile': 'store', 'Bing Webmaster Tools': 'globe',
   Backups: 'clock', 'Change login': 'shield', 'Email, WhatsApp and video': 'phone',
@@ -200,16 +201,28 @@ function tabNotices() {
     const phones = business.shops.map((s) => `${s.name}: ${s.phoneDisplay}`).join('   •   ');
     barPreview.replaceChildren(h('span', { class: 'preview-label' }, a.enabled ? 'Preview' : 'Hidden'), h('span', { class: 'bar-text' }, `${a.text || 'Your message'}   •   ${phones}`));
     barPreview.classList.toggle('off', !a.enabled);
+    barPreview.classList.toggle('xmas', !!business.christmas?.enabled);
     offerPreview.replaceChildren(h('strong', {}, `−${c.percent || 0}%`), h('span', {}, c.name || 'Offer'));
     offerPreview.classList.toggle('off', !c.enabled);
   }
   drawPreviews();
   return [
-    card('Announcement bar', h('p', { class: 'muted' }, 'The scrolling blue bar at the top of every page. Both shop phone numbers are added to it automatically.'),
+    card('Announcement bar', h('p', { class: 'muted' }, 'The scrolling bar at the top of every page, red while the Christmas theme is on. Both shop phone numbers are added to it automatically.'),
       barPreview,
       toggle('Show the announcement bar', a, 'enabled', drawPreviews),
       field('Message', a, 'text', { onchange: drawPreviews }),
     ),
+    (business.christmas ??= { enabled: false, tag: 'Glædelig jul', title: 'Gør din enhed', highlight: 'klar til jul', text: '', strip: 'Glædelig jul og godt nytår' },
+    card('Christmas theme', h('p', { class: 'muted' }, 'Snow, red and gold colours and a Christmas heading on the home page, plus a red announcement bar. Turn it off after New Year.'),
+      toggle('Show the Christmas theme', business.christmas, 'enabled', drawPreviews),
+      h('div', { class: 'grid2' },
+        field('Label', business.christmas, 'tag', { help: 'The red label above the heading.' }),
+        field('Scrolling strip', business.christmas, 'strip', { help: 'Text in the red strip under the hero.' }),
+        field('Heading', business.christmas, 'title', { help: 'White part of the heading.' }),
+        field('Heading, gold part', business.christmas, 'highlight', { help: 'Shown after the white part.' }),
+      ),
+      field('Text under the heading', business.christmas, 'text'),
+    )),
     card('Special offer on the home page', h('p', { class: 'muted' }, 'When on, the home page shows the offer heading, sticker and scrolling strip. Turn it off when the sale ends.'),
       h('div', { class: 'offer-row' }, offerPreview, h('div', {},
         toggle('Show the offer', c, 'enabled', drawPreviews),

@@ -7,9 +7,17 @@
     "link": "our-contacts"
   },
   "campaign": {
-    "enabled": true,
+    "enabled": false,
     "name": "Black Friday",
     "percent": 20
+  },
+  "christmas": {
+    "enabled": true,
+    "tag": "Glædelig jul",
+    "title": "Gør din enhed",
+    "highlight": "klar til jul",
+    "text": "Knust skærm eller et træt batteri? Vi reparerer mobil, tablet, computer og Apple Watch i Greve og på Amagerbro, så alt virker, når det bliver jul. Book en tid, eller kom bare forbi.",
+    "strip": "Glædelig jul og godt nytår"
   },
   "emails": [
     "info@gcprepair.dk",
@@ -169,5 +177,5 @@
   "whatsapp": {
     "number": "+4591921420"
   },
-  "assetVersion": "dbda2e9d93"
+  "assetVersion": "9dc533b085"
 }
