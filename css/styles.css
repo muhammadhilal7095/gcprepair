@@ -163,6 +163,16 @@ a:hover > .more .icon, .more:hover .icon { transform: translateX(3px); }
 .snow::before, .snow::after { content: ""; position: absolute; inset: -100% 0 0; background-image: radial-gradient(circle, rgba(255, 255, 255, .85) 0 1.6px, transparent 2.4px), radial-gradient(circle, rgba(255, 255, 255, .55) 0 1.2px, transparent 2px), radial-gradient(circle, rgba(255, 255, 255, .7) 0 2px, transparent 3px); background-size: 140px 140px, 90px 90px, 230px 230px; background-position: 0 0, 40px 60px, 120px 30px; animation: snow-fall 22s linear infinite; }
 .snow::after { opacity: .6; background-size: 190px 190px, 120px 120px, 300px 300px; background-position: 70px 20px, 10px 90px, 160px 140px; animation-duration: 34s; }
 @keyframes snow-fall { to { transform: translateY(50%); } }
+/* The rest of the site while the Christmas theme is on */
+.season-christmas .page-head { background: radial-gradient(760px 360px at 90% 0, rgba(200, 16, 46, .45), transparent 70%), radial-gradient(520px 300px at 0 100%, rgba(18, 87, 230, .28), transparent 70%), var(--black); }
+.season-christmas .page-head .wrap, .season-christmas .footer > .wrap { position: relative; z-index: 1; }
+.season-christmas .head-stat .icon { color: var(--xmas-gold); }
+.season-christmas .footer { background: radial-gradient(760px 420px at 92% 18%, rgba(200, 16, 46, .32), transparent 70%), radial-gradient(620px 420px at 0 100%, rgba(18, 87, 230, .22), transparent 70%), var(--black-deep); }
+.season-christmas .footer-cta { background: linear-gradient(115deg, #c8102e, #a50d26 60%, #7d0a1d); box-shadow: 0 24px 54px rgba(200, 16, 46, .35); }
+.season-christmas .footer-cta-calls .icon { color: var(--xmas-gold); }
+.season-christmas .footer-area { color: var(--xmas-gold); }
+.season-christmas .footer-hours tr.today td { background: var(--xmas-red); }
+.season-christmas .footer .snow, .season-christmas .page-head .snow { opacity: .7; }
 
 /* Brand strip */
 .logos { border-bottom: 1px solid var(--line); background: #fff; }
