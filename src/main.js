@@ -117,6 +117,111 @@ if (promo && typeof promo.showModal === 'function') {
   if (!seen) setTimeout(() => { if (!document.querySelector('dialog[open]')) promo.showModal(); }, 1500);
 }
 
+// New Year countdown to midnight Danish time, then a greeting
+const countdown = document.querySelector('[data-countdown]');
+if (countdown) {
+  const target = new Date(countdown.dataset.countdown).getTime();
+  const text = countdown.querySelector('span');
+  const pad = (n) => String(n).padStart(2, '0');
+  const tick = () => {
+    const left = target - Date.now();
+    if (left <= 0) {
+      text.textContent = countdown.dataset.done;
+      countdown.classList.add('done');
+      return;
+    }
+    const days = Math.floor(left / 864e5);
+    const h = Math.floor(left / 36e5) % 24;
+    const m = Math.floor(left / 6e4) % 60;
+    const s = Math.floor(left / 1e3) % 60;
+    // Only worth showing in the final days before the new year
+    if (days > 6) { countdown.hidden = true; return; }
+    text.textContent = `${days ? `${days} d ` : ''}${pad(h)}:${pad(m)}:${pad(s)} til ${countdown.dataset.countdown.slice(0, 4)}`;
+    setTimeout(tick, 1000 - (Date.now() % 1000));
+  };
+  countdown.hidden = false;
+  tick();
+}
+
+// Fireworks behind the New Year hero. Pauses off screen and in background tabs.
+const sky = document.querySelector('canvas.fireworks');
+if (sky && sky.getContext) {
+  const ctx = sky.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const colors = ['#f4c95d', '#ffe7a3', '#72a9ff', '#ffffff', '#ff9ec7'];
+  let w = 0;
+  let h = 0;
+  let sparks = [];
+  let running = false;
+  let nextBurst = 0;
+  const resize = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = sky.clientWidth;
+    h = sky.clientHeight;
+    sky.width = w * dpr;
+    sky.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  const burst = (x, y) => {
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const count = 70 + Math.floor(Math.random() * 40);
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + Math.random() * 0.2;
+      const speed = 1.6 + Math.random() * 3.4;
+      sparks.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 1, decay: 0.006 + Math.random() * 0.008, color, size: 1.8 + Math.random() * 1.6 });
+    }
+  };
+  // Spread across the whole sky, mostly in the upper part where the text is thinner
+  const randomBurst = () => burst(w * (0.08 + Math.random() * 0.84), h * (0.06 + Math.random() * 0.32));
+  const frame = (t) => {
+    if (!running) return;
+    if (t > nextBurst) {
+      randomBurst();
+      if (Math.random() < 0.35) randomBurst();
+      nextBurst = t + 600 + Math.random() * 700;
+    }
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0, 0, 0, .16)';
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'lighter';
+    sparks = sparks.filter((p) => p.life > 0);
+    for (const p of sparks) {
+      p.vx *= 0.985;
+      p.vy = p.vy * 0.985 + 0.035;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.life -= p.decay;
+      const alpha = Math.max(p.life, 0);
+      ctx.fillStyle = p.color;
+      // Soft glow, then a bright core
+      ctx.globalAlpha = alpha * 0.25;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * 2.6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  };
+  const start = () => { if (!running && !still) { running = true; requestAnimationFrame(frame); } };
+  const stop = () => { running = false; };
+  resize();
+  addEventListener('resize', resize);
+  if (still) {
+    // A few frozen bursts for visitors who prefer less motion
+    for (let i = 0; i < 3; i++) randomBurst();
+    for (let i = 0; i < 40; i++) sparks.forEach((p) => { p.x += p.vx; p.y += p.vy; p.vy += 0.035; });
+    ctx.globalCompositeOperation = 'lighter';
+    sparks.forEach((p) => { ctx.fillStyle = p.color; ctx.globalAlpha = 0.7; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); });
+  } else {
+    new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())).observe(sky);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  }
+}
+
 // Mark today's opening hours (Danish time)
 const today = new Intl.DateTimeFormat('da-DK', { weekday: 'long', timeZone: 'Europe/Copenhagen' }).format(new Date());
 document.querySelectorAll('[data-days]').forEach((row) => {
