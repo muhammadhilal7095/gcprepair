@@ -1,6 +1,6 @@
 // Admin panel. Edits the site data, renders every page in the browser with the same
 // code as the local build (src/render.mjs), and sends the result to api.php to publish.
-import { renderSite } from './render.js?v=4fbd2c0e03';
+import { renderSite } from './render.js?v=cc5d9bb067';
 
 const BRANDS = {
   'iphone-reparation': 'iPhone', 'samsung-reparation': 'Samsung', 'huawei-reparation': 'Huawei', 'oneplus-reparation': 'OnePlus',
@@ -237,7 +237,7 @@ function tabNotices() {
       field('Text under the heading', business.christmas, 'text'),
     )),
     (business.popup ??= { enabled: false, percent: 20, title: '', text: '', button: 'Find din telefon', link: 'mobile', terms: '' },
-    card('Pop-up offer', h('p', { class: 'muted' }, 'A pop-up shown once to each visitor, shortly after they open the website. Changing the offer shows it again to everyone.'),
+    card('Pop-up offer', h('p', { class: 'muted' }, 'A pop-up shown once to each visitor, shortly after they open the website. While a Christmas or New Year theme is on, the same offer also shows in the home page hero and the scrolling strip. Changing the offer shows the pop-up again to everyone.'),
       toggle('Show the pop-up', business.popup, 'enabled'),
       h('div', { class: 'grid2' },
         field('Heading', business.popup, 'title'),

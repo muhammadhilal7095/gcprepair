@@ -432,7 +432,8 @@ const sale = biz.campaign.enabled ? biz.campaign : null;
 // Christmas theme: festive hero, snow and a red strip. Takes over the hero heading when on.
 const xmas = season;
 const xmasStrip = () => {
-  const items = Array(8).fill(`<span>${esc(xmas.strip || xmas.tag)}</span>${icon(xmas.icon)}<span>Reparation i Greve og på Amagerbro</span>${icon(xmas.icon)}`).join('');
+  const offerText = popup ? `${popup.percent}% rabat på skærmskift` : 'Reparation i Greve og på Amagerbro';
+  const items = Array(8).fill(`<span>${esc(xmas.strip || xmas.tag)}</span>${icon(xmas.icon)}<span>${esc(offerText)}</span>${icon(xmas.icon)}`).join('');
   return `<div class="sale-strip xmas-strip" aria-hidden="true"><div class="sale-track"><div>${items}</div><div>${items}</div></div></div>`;
 };
 const saleStrip = () => {
@@ -452,7 +453,11 @@ page({
     ${xmas ? `<span class="sale-tag xmas-tag">${icon(xmas.icon)}${esc(xmas.tag)}</span>
     <h1>${esc(xmas.title)} <em>${esc(xmas.highlight)}</em></h1>
     ${xmas.key === 'newyear' && /^\d{4}$/.test(xmas.badge ?? '') ? `<p class="ny-countdown" data-countdown="${xmas.badge}-01-01T00:00:00+01:00" data-done="${esc(xmas.tag)}!" hidden>${icon('clock')}<span></span></p>` : ''}
-    <p class="lead">${esc(xmas.text)}</p>` : sale ? `<span class="sale-tag">${esc(sale.name)}</span>
+    <p class="lead">${esc(xmas.text)}</p>
+    ${popup ? `<a class="season-offer" href="${root}${esc(popup.link || 'mobile')}/">
+      <strong>&minus;${esc(String(popup.percent))}%</strong>
+      <span><b>${esc(popup.title)}</b><small>Til alle mobiltelefoner. ${esc(popup.button || 'Se mere')} ${icon('arrow')}</small></span>
+    </a>` : ''}` : sale ? `<span class="sale-tag">${esc(sale.name)}</span>
     <h1><em>${sale.percent}% rabat</em> på din reparation</h1>
     <p class="lead">Hurtig og pålidelig reparation af mobil, tablet, computer og Apple Watch i Greve og på Amagerbro. Book en tid, eller kom bare forbi.</p>` : `<span class="eyebrow">Greve og Amagerbro</span>
     <h1>Din enhed er i <em>gode hænder</em></h1>
