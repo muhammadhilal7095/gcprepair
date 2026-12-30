@@ -1,6 +1,6 @@
 // Admin panel. Edits the site data, renders every page in the browser with the same
 // code as the local build (src/render.mjs), and sends the result to api.php to publish.
-import { renderSite } from './render.js?v=ead9daf29a';
+import { renderSite } from './render.js?v=b21c00f644';
 
 const BRANDS = {
   'iphone-reparation': 'iPhone', 'samsung-reparation': 'Samsung', 'huawei-reparation': 'Huawei', 'oneplus-reparation': 'OnePlus',
@@ -105,7 +105,7 @@ function toggle(label, obj, key, onchange) {
 
 // Card icons by title; a leading description paragraph moves into the header
 const CARD_ICONS = {
-  'Announcement bar': 'megaphone', 'Christmas theme': 'snowflake', 'Pop-up offer': 'tag', 'Special offer on the home page': 'tag', Site: 'globe', 'Repairs and prices': 'tool',
+  'Announcement bar': 'megaphone', 'Christmas theme': 'snowflake', 'New Year theme': 'star', 'Pop-up offer': 'tag', 'Special offer on the home page': 'tag', Site: 'globe', 'Repairs and prices': 'tool',
   Products: 'bag', Categories: 'tag', 'Customer reviews': 'star', 'Email sending (SMTP)': 'mail', 'Google Search Console': 'globe',
   'Google Analytics and Facebook Pixel': 'plug', 'Google Business Profile': 'store', 'Bing Webmaster Tools': 'globe',
   Backups: 'clock', 'Change login': 'shield', 'Email, WhatsApp and video': 'phone',
@@ -201,17 +201,30 @@ function tabNotices() {
     const phones = business.shops.map((s) => `${s.name}: ${s.phoneDisplay}`).join('   •   ');
     barPreview.replaceChildren(h('span', { class: 'preview-label' }, a.enabled ? 'Preview' : 'Hidden'), h('span', { class: 'bar-text' }, `${a.text || 'Your message'}   •   ${phones}`));
     barPreview.classList.toggle('off', !a.enabled);
-    barPreview.classList.toggle('xmas', !!business.christmas?.enabled);
+    barPreview.classList.toggle('xmas', !!business.christmas?.enabled && !business.newyear?.enabled);
+    barPreview.classList.toggle('ny', !!business.newyear?.enabled);
     offerPreview.replaceChildren(h('strong', {}, `−${c.percent || 0}%`), h('span', {}, c.name || 'Offer'));
     offerPreview.classList.toggle('off', !c.enabled);
   }
   drawPreviews();
   return [
-    card('Announcement bar', h('p', { class: 'muted' }, 'The scrolling bar at the top of every page, red while the Christmas theme is on. Both shop phone numbers are added to it automatically.'),
+    card('Announcement bar', h('p', { class: 'muted' }, 'The scrolling bar at the top of every page, red or gold while a seasonal theme is on. Both shop phone numbers are added to it automatically.'),
       barPreview,
       toggle('Show the announcement bar', a, 'enabled', drawPreviews),
       field('Message', a, 'text', { onchange: drawPreviews }),
     ),
+    (business.newyear ??= { enabled: false, tag: 'Godt nytår', title: 'Klar til', highlight: '', badge: '', text: '', strip: 'Godt nytår' },
+    card('New Year theme', h('p', { class: 'muted' }, 'Gold confetti, black and gold colours and a New Year heading on the home page, plus a gold announcement bar. When on, it replaces the Christmas theme. Turn it off in January.'),
+      toggle('Show the New Year theme', business.newyear, 'enabled', drawPreviews),
+      h('div', { class: 'grid2' },
+        field('Label', business.newyear, 'tag', { help: 'The gold label above the heading.' }),
+        field('Sticker text', business.newyear, 'badge', { help: 'Large text on the round sticker, like the year.' }),
+        field('Heading', business.newyear, 'title', { help: 'White part of the heading.' }),
+        field('Heading, gold part', business.newyear, 'highlight', { help: 'Shown after the white part.' }),
+        field('Scrolling strip', business.newyear, 'strip', { help: 'Text in the gold strip under the hero.' }),
+      ),
+      field('Text under the heading', business.newyear, 'text'),
+    )),
     (business.christmas ??= { enabled: false, tag: 'Glædelig jul', title: 'Gør din enhed', highlight: 'klar til jul', text: '', strip: 'Glædelig jul og godt nytår' },
     card('Christmas theme', h('p', { class: 'muted' }, 'Snow, red and gold colours and a Christmas heading on the home page, plus a red announcement bar. Turn it off after New Year.'),
       toggle('Show the Christmas theme', business.christmas, 'enabled', drawPreviews),

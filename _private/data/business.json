@@ -12,12 +12,21 @@
     "percent": 20
   },
   "christmas": {
-    "enabled": true,
+    "enabled": false,
     "tag": "Glædelig jul",
     "title": "Gør din enhed",
     "highlight": "klar til jul",
     "text": "Knust skærm eller et træt batteri? Vi reparerer mobil, tablet, computer og Apple Watch i Greve og på Amagerbro, så alt virker, når det bliver jul. Book en tid, eller kom bare forbi.",
     "strip": "Glædelig jul og godt nytår"
+  },
+  "newyear": {
+    "enabled": true,
+    "tag": "Godt nytår",
+    "title": "Klar til",
+    "highlight": "2027",
+    "badge": "2027",
+    "text": "Start det nye år med en mobil, tablet eller computer, der virker. Vi reparerer i Greve og på Amagerbro. Book en tid, eller kom bare forbi.",
+    "strip": "Godt nytår 2027"
   },
   "popup": {
     "enabled": true,
@@ -186,5 +195,5 @@
   "whatsapp": {
     "number": "+4591921420"
   },
-  "assetVersion": "ead9daf29a"
+  "assetVersion": "b21c00f644"
 }
