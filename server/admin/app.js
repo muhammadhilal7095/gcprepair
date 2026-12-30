@@ -237,7 +237,7 @@ function tabNotices() {
       field('Text under the heading', business.christmas, 'text'),
     )),
     (business.popup ??= { enabled: false, percent: 20, title: '', text: '', button: 'Find din telefon', link: 'mobile', terms: '' },
-    card('Pop-up offer', h('p', { class: 'muted' }, 'A pop-up shown once to each visitor, shortly after they open the website. Changing the offer shows it again to everyone.'),
+    card('Pop-up offer', h('p', { class: 'muted' }, 'A pop-up shown once to each visitor, shortly after they open the website. While a Christmas or New Year theme is on, the same offer also shows in the home page hero and the scrolling strip. Changing the offer shows the pop-up again to everyone.'),
       toggle('Show the pop-up', business.popup, 'enabled'),
       h('div', { class: 'grid2' },
         field('Heading', business.popup, 'title'),
