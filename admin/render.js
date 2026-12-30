@@ -447,10 +447,11 @@ page({
   extraHead: schema,
   extraScripts: `<script src="{root}js/devices.js${assetQuery}"></script>`,
   body: (root) => `
-<section class="hero${xmas ? ` ${xmas.key} seasonal-hero` : sale ? ' sale' : ''}">${xmas ? '<div class="snow" aria-hidden="true"></div>' : ''}<div class="wrap">
+<section class="hero${xmas ? ` ${xmas.key} seasonal-hero` : sale ? ' sale' : ''}">${xmas?.key === 'newyear' ? '<canvas class="fireworks" aria-hidden="true"></canvas>' : xmas ? '<div class="snow" aria-hidden="true"></div>' : ''}<div class="wrap">
   <div>
     ${xmas ? `<span class="sale-tag xmas-tag">${icon(xmas.icon)}${esc(xmas.tag)}</span>
     <h1>${esc(xmas.title)} <em>${esc(xmas.highlight)}</em></h1>
+    ${xmas.key === 'newyear' && /^\d{4}$/.test(xmas.badge ?? '') ? `<p class="ny-countdown" data-countdown="${xmas.badge}-01-01T00:00:00+01:00" data-done="${esc(xmas.tag)}!" hidden>${icon('clock')}<span></span></p>` : ''}
     <p class="lead">${esc(xmas.text)}</p>` : sale ? `<span class="sale-tag">${esc(sale.name)}</span>
     <h1><em>${sale.percent}% rabat</em> på din reparation</h1>
     <p class="lead">Hurtig og pålidelig reparation af mobil, tablet, computer og Apple Watch i Greve og på Amagerbro. Book en tid, eller kom bare forbi.</p>` : `<span class="eyebrow">Greve og Amagerbro</span>

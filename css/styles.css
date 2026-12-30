@@ -186,6 +186,30 @@ a:hover > .more .icon, .more:hover .icon { transform: translateX(3px); }
 .season-newyear .footer-cta h2 { color: var(--black-deep); }
 .season-newyear .footer-cta-calls .icon { color: var(--s-gold); }
 .season-newyear .hero.seasonal-hero .checks .icon { color: var(--s-gold); }
+/* New Year hero: night sky with stars, fireworks, shimmering gold year and a countdown */
+.season-newyear .hero.seasonal-hero { background: #04050b; }
+.season-newyear .hero.seasonal-hero::before { opacity: 1; background:
+  radial-gradient(circle, rgba(255, 255, 255, .9) 0 1.2px, transparent 2px) 0 0 / 170px 170px,
+  radial-gradient(circle, rgba(255, 255, 255, .6) 0 1px, transparent 1.6px) 60px 90px / 110px 110px,
+  radial-gradient(circle, rgba(244, 201, 93, .6) 0 1px, transparent 1.8px) 30px 40px / 260px 260px,
+  radial-gradient(900px 520px at 78% 18%, rgba(244, 201, 93, .16), transparent 70%),
+  radial-gradient(1100px 600px at 50% 120%, rgba(18, 87, 230, .38), transparent 65%),
+  linear-gradient(#04050b, #0a0f24); }
+.season-newyear .hero.seasonal-hero::after { background: linear-gradient(90deg, rgba(4, 5, 11, .8) 0%, rgba(4, 5, 11, .45) 45%, rgba(4, 5, 11, 0) 75%); }
+/* Under the dark fade on the text side, so the text stays readable */
+.fireworks { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.season-newyear .hero.seasonal-hero h1 em { background: linear-gradient(100deg, #e0b347 20%, #fff3c4 40%, #f4c95d 55%, #e0b347 75%) 0 0 / 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: ny-shine 5s linear infinite; }
+@keyframes ny-shine { to { background-position: -220% 0; } }
+.ny-countdown { display: inline-flex; align-items: center; gap: 10px; margin: -4px 0 22px; padding: 9px 16px; border: 1px solid rgba(244, 201, 93, .55); border-radius: 999px; background: rgba(244, 201, 93, .1); color: #ffe7a3; font-weight: 800; font-size: 1.05rem; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.ny-countdown .icon { color: var(--s-gold); }
+.ny-countdown.done { background: var(--s-gold); color: var(--black-deep); }
+.ny-countdown.done .icon { color: var(--black-deep); }
+.season-newyear .xmas-sticker { animation: ny-sway 4s ease-in-out infinite; box-shadow: 0 0 0 6px rgba(244, 201, 93, .18), 0 18px 40px rgba(244, 201, 93, .35); }
+@keyframes ny-sway { 50% { transform: rotate(-4deg) scale(1.04); } }
+.season-newyear .page-head .snow, .season-newyear .footer .snow { opacity: .45; }
+@media (max-width: 960px) {
+  .season-newyear .hero.seasonal-hero::after { background: linear-gradient(180deg, rgba(4, 5, 11, .5), rgba(4, 5, 11, .72) 55%, rgba(4, 5, 11, .35)); }
+}
 
 /* Brand strip */
 .logos { border-bottom: 1px solid var(--line); background: #fff; }
@@ -714,6 +738,7 @@ main:has(> .page-head:last-child) { background: var(--black); }
   .announcement-set { flex: 0 1 auto; flex-wrap: wrap; justify-content: center; }
   .announcement-set[aria-hidden], .announcement-set .announcement-dot:last-child { display: none; }
   .sale-track { animation: none; }
+  .season-newyear .hero.seasonal-hero h1 em, .season-newyear .xmas-sticker { animation: none; }
   .promo[open] { animation: none; }
   .snow::before, .snow::after { animation: none; }
   .js [data-reveal] { opacity: 1; transform: none; }

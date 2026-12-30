@@ -1,6 +1,6 @@
 // Admin panel. Edits the site data, renders every page in the browser with the same
 // code as the local build (src/render.mjs), and sends the result to api.php to publish.
-import { renderSite } from './render.js?v=b21c00f644';
+import { renderSite } from './render.js?v=4fbd2c0e03';
 
 const BRANDS = {
   'iphone-reparation': 'iPhone', 'samsung-reparation': 'Samsung', 'huawei-reparation': 'Huawei', 'oneplus-reparation': 'OnePlus',
